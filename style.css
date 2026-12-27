@@ -24,7 +24,7 @@
 html {
     scroll-behavior: smooth;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -33,7 +33,7 @@ body {
     color: var(--text);
     line-height: 1.6;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -1050,20 +1050,26 @@ body {
 .favorites-drawer {
     position: fixed;
     top: 0;
-    left: -380px;
+    left: 0;
     width: 360px;
     max-width: 92vw;
     height: 100vh;
+    height: 100dvh;
     background: var(--surface);
     z-index: 160;
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
-    transition: left 0.3s ease;
+    transform: translateX(-110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, visibility 0.3s ease;
     display: flex;
     flex-direction: column;
 }
 
 .favorites-drawer.open {
-    left: 0;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
 }
 
 .drawer-header {
@@ -1441,10 +1447,23 @@ body {
         height: 34px;
     }
 
+    .logo {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+
     .logo h1 {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         line-height: 1.25;
         white-space: normal;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .header-actions {
+        flex: 0 0 auto;
+        gap: 5px;
     }
 
     .icon-btn {
@@ -1452,4 +1471,10 @@ body {
         height: 34px;
         font-size: 0.9rem;
     }
+}
+
+/* Hard guard against mobile RTL horizontal overflow */
+main, aside, .cars-display, .cars-layout, .car-card, .car-info, .hero-content {
+    min-width: 0;
+    max-width: 100%;
 }
