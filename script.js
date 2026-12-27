@@ -334,7 +334,7 @@ function renderBrandsAndFilters() {
 }
 
 function getWhatsAppUrl(car) {
-    const message = `السلام عليكم، أستفسر عن سيارة ${car.brandAr} ${car.model} موديل ${car.year} بسعر ${car.price.toLocaleString("en-US")} جنيه المعروضة في معرض الأستاذ مصطفى للسيارات.`;
+    const message = `السلام عليكم، أستفسر عن سيارة ${car.brandAr} ${car.model} موديل ${car.year} بسعر ${car.price.toLocaleString("en-US")} جنيه المعروضة في معرض المهندس مصطفى للسيارات.`;
     return `https://wa.me/${SHOWROOM_WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
 
@@ -603,7 +603,7 @@ function openModal(id) {
             <div class="spec-box"><strong>الحالة:</strong> ${car.condition}</div>
             <div class="spec-box"><strong>نوع الوقود:</strong> ${car.fuel}</div>
             <div class="spec-box"><strong>العداد:</strong> ${car.mileage}</div>
-            <div class="spec-box"><strong>المعرض:</strong> الأستاذ مصطفى - 6 أكتوبر</div>
+            <div class="spec-box"><strong>المعرض:</strong> المهندس مصطفى - 6 أكتوبر</div>
         </div>
         <div class="modal-contact-actions">
             <a class="btn-whatsapp" href="${getWhatsAppUrl(car)}" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
