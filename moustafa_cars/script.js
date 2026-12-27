@@ -1,0 +1,647 @@
+const SHOWROOM_PHONE = "01060491800";
+const SHOWROOM_WHATSAPP = "201060491800";
+
+// بيانات السيارات مطابقة للصور المرفوعة
+const carsData = [
+    {
+        id: 1,
+        brand: "BMW",
+        brandAr: "بي إم دبليو",
+        model: "E40",
+        year: 1992,
+        price: 450000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "180,000 كم",
+        image: "images/bmw-e40.jpeg",
+        fit: "cover",
+        desc: "سيارة كلاسيك نادرة بحالة مميزة لمحبي التميز والأصالة الألمانية."
+    },
+    {
+        id: 2,
+        brand: "BMW",
+        brandAr: "بي إم دبليو",
+        model: "M3",
+        year: 2021,
+        price: 3800000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "24,000 كم",
+        image: "images/bmw-m3.jpeg",
+        fit: "contain",
+        desc: "أداء رياضي خارق مع تجهيزات M الكاملة وثبات استثنائي على الطريق."
+    },
+    {
+        id: 3,
+        brand: "BMW",
+        brandAr: "بي إم دبليو",
+        model: "M4",
+        year: 2022,
+        price: 4200000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "18,000 كم",
+        image: "images/bmw-m4.jpeg",
+        fit: "cover",
+        desc: "كوبيه رياضية هجومية بتصميم جذاب ومحرك قوي جداً."
+    },
+    {
+        id: 4,
+        brand: "BMW",
+        brandAr: "بي إم دبليو",
+        model: "M5",
+        year: 2021,
+        price: 4500000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "22,000 كم",
+        image: "images/bmw-m5.jpeg",
+        fit: "cover",
+        desc: "فخامة تنفيذية مع قوة خارقة تجمع بين الراحة والأداء الرياضي."
+    },
+    {
+        id: 5,
+        brand: "BMW",
+        brandAr: "بي إم دبليو",
+        model: "X6",
+        year: 2022,
+        price: 3900000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "29,000 كم",
+        image: "images/bmw-x6.jpeg",
+        fit: "contain",
+        desc: "SUV كوبيه فاخرة بحضور قوي ومساحة داخلية مريحة."
+    },
+    {
+        id: 6,
+        brand: "Kia",
+        brandAr: "كيا",
+        model: "K3",
+        year: 2023,
+        price: 1150000,
+        condition: "جديد",
+        fuel: "بنزين",
+        mileage: "0 كم",
+        image: "images/kia-k3.jpeg",
+        fit: "contain",
+        desc: "سيدان عائلية أنيقة اقتصادية ومجهزة بأحدث أنظمة الأمان."
+    },
+    {
+        id: 7,
+        brand: "Hyundai",
+        brandAr: "هيونداي",
+        model: "Accent",
+        year: 2022,
+        price: 780000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "38,000 كم",
+        image: "images/hyundai-accent.jpeg",
+        fit: "contain",
+        desc: "اقتصادية جداً في استهلاك البنزين ومناسبة للاستخدام اليومي داخل المدينة."
+    },
+    {
+        id: 8,
+        brand: "Hyundai",
+        brandAr: "هيونداي",
+        model: "Elantra",
+        year: 2023,
+        price: 1250000,
+        condition: "جديد",
+        fuel: "بنزين",
+        mileage: "0 كم",
+        image: "images/hyundai-elantra.jpeg",
+        fit: "contain",
+        desc: "تصميم عصري جذاب وراحة ممتازة في السفر والمدينة."
+    },
+    {
+        id: 9,
+        brand: "Hyundai",
+        brandAr: "هيونداي",
+        model: "Tucson",
+        year: 2022,
+        price: 1750000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "31,000 كم",
+        image: "images/hyundai-tucson.jpeg",
+        fit: "contain",
+        desc: "SUV عائلية واسعة من الأكثر طلباً في السوق المصري."
+    },
+    {
+        id: 10,
+        brand: "Volkswagen",
+        brandAr: "فولكس فاجن",
+        model: "Tiguan",
+        year: 2021,
+        price: 1950000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "41,000 كم",
+        image: "images/volkswagen-golf.jpeg",
+        fit: "contain",
+        desc: "SUV ألمانية عملية وثابتة على الطرق السريعة بجودة تصنيع عالية."
+    },
+    {
+        id: 11,
+        brand: "Skoda",
+        brandAr: "سكودا",
+        model: "Kodiaq",
+        year: 2022,
+        price: 2150000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "34,000 كم",
+        image: "images/skoda-kodiaq.jpeg",
+        fit: "contain",
+        desc: "SUV عائلية فسيحة 7 راكب بصندوق أمتعة عملي وتجهيزات مريحة."
+    },
+    {
+        id: 12,
+        brand: "Cupra",
+        brandAr: "كوبرا",
+        model: "Formentor",
+        year: 2023,
+        price: 2350000,
+        condition: "جديد",
+        fuel: "بنزين",
+        mileage: "0 كم",
+        image: "images/cupra-formentor.jpeg",
+        fit: "contain",
+        desc: "تصميم شبابي هجومي وأداء رياضي ممتع مع تقنيات حديثة."
+    },
+    {
+        id: 13,
+        brand: "Mercedes",
+        brandAr: "مرسيدس",
+        model: "C-Class",
+        year: 2023,
+        price: 3650000,
+        condition: "جديد",
+        fuel: "بنزين",
+        mileage: "0 كم",
+        image: "images/mercedes-c-class.jpeg",
+        fit: "contain",
+        desc: "فخامة مرسيدس المعروفة وتقنيات قيادة ومقصورة داخلية متطورة."
+    },
+    {
+        id: 14,
+        brand: "Toyota",
+        brandAr: "تويوتا",
+        model: "Camry",
+        year: 2022,
+        price: 1850000,
+        condition: "مستعمل",
+        fuel: "هجين",
+        mileage: "27,000 كم",
+        image: "images/toyota-camry.jpeg",
+        fit: "contain",
+        desc: "اعتمادية تويوتا المعروفة مع راحة ممتازة وكفاءة عالية في الوقود."
+    },
+    {
+        id: 15,
+        brand: "Audi",
+        brandAr: "أودي",
+        model: "Q5",
+        year: 2023,
+        price: 2950000,
+        condition: "مستعمل",
+        fuel: "بنزين",
+        mileage: "19,000 كم",
+        image: "images/audi-q5.jpg",
+        fit: "contain",
+        desc: "جودة ألمانية فاخرة وراحة فائقة في القيادة اليومية والسفر."
+    }
+];
+
+const brandMeta = {
+    BMW: { code: "BMW", ar: "بي إم دبليو" },
+    Hyundai: { code: "HY", ar: "هيونداي" },
+    Kia: { code: "KIA", ar: "كيا" },
+    Mercedes: { code: "MB", ar: "مرسيدس" },
+    Toyota: { code: "TY", ar: "تويوتا" },
+    Volkswagen: { code: "VW", ar: "فولكس فاجن" },
+    Skoda: { code: "SK", ar: "سكودا" },
+    Cupra: { code: "CU", ar: "كوبرا" },
+    Audi: { code: "AU", ar: "أودي" }
+};
+
+const MAX_CAR_PRICE = Math.ceil(Math.max(...carsData.map(c => c.price)) / 500000) * 500000;
+
+// حالة الفلاتر الموحدة لمنع أي تعارض
+const state = {
+    query: "",
+    brands: [],
+    year: "",
+    minPrice: 0,
+    maxPrice: MAX_CAR_PRICE,
+    conditions: [],
+    fuels: [],
+    sort: "default",
+    view: "grid"
+};
+
+let favorites = JSON.parse(localStorage.getItem("moustafa_cars_favs") || "[]");
+
+// التهيئة عند تحميل الصفحة
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    const priceRangeEl = document.getElementById("priceRange");
+    priceRangeEl.max = MAX_CAR_PRICE;
+    priceRangeEl.value = MAX_CAR_PRICE;
+    document.getElementById("priceValue").textContent = MAX_CAR_PRICE.toLocaleString("en-US");
+
+    renderDynamicStats();
+    renderYearsDropdowns();
+    renderBrandsAndFilters();
+    updateFavoritesUI();
+    renderCars();
+    initHeaderInteractions();
+});
+
+// إحصائيات ديناميكية مطابقة للبيانات الفعلية
+function renderDynamicStats() {
+    const uniqueBrands = new Set(carsData.map(c => c.brand)).size;
+    const newCount = carsData.filter(c => c.condition === "جديد").length;
+    const usedCount = carsData.filter(c => c.condition === "مستعمل").length;
+
+    animateCounter(document.getElementById("statCars"), carsData.length);
+    animateCounter(document.getElementById("statBrands"), uniqueBrands);
+    document.getElementById("statBreakdown").textContent = `${newCount} جديد • ${usedCount} مستعمل`;
+}
+
+function animateCounter(el, target) {
+    let current = 0;
+    const timer = setInterval(() => {
+        current += 1;
+        el.textContent = current;
+        if (current >= target) {
+            clearInterval(timer);
+        }
+    }, 45);
+}
+
+// توليد قوائم السنوات ديناميكياً من سيارات المعرض
+function renderYearsDropdowns() {
+    const years = [...new Set(carsData.map(c => c.year))].sort((a, b) => b - a);
+    const heroYear = document.getElementById("heroYearFilter");
+    const sideYear = document.getElementById("yearFilter");
+
+    const optionsHtml = years.map(y => `<option value="${y}">${y}</option>`).join("");
+    heroYear.innerHTML = `<option value="">كل السنوات</option>` + optionsHtml;
+    sideYear.innerHTML = `<option value="">كل السنوات</option>` + optionsHtml;
+}
+
+// توليد الماركات وعدد سياراتها ديناميكياً
+function renderBrandsAndFilters() {
+    const counts = carsData.reduce((acc, car) => {
+        acc[car.brand] = (acc[car.brand] || 0) + 1;
+        return acc;
+    }, {});
+
+    const brandsGrid = document.getElementById("brandsGrid");
+    const heroBrandFilter = document.getElementById("heroBrandFilter");
+    const brandCheckboxes = document.getElementById("brandCheckboxes");
+
+    brandsGrid.innerHTML = "";
+    brandCheckboxes.innerHTML = "";
+    heroBrandFilter.innerHTML = `<option value="">كل الماركات</option>`;
+
+    Object.keys(brandMeta).forEach(brand => {
+        const count = counts[brand] || 0;
+        if (count === 0) return;
+        const info = brandMeta[brand];
+
+        brandsGrid.innerHTML += `
+            <div class="brand-card" onclick="filterByBrand('${brand}')">
+                <div class="brand-logo">${info.code}</div>
+                <h3>${info.ar}</h3>
+                <p>${count} ${count === 1 ? "سيارة" : "سيارات"}</p>
+            </div>
+        `;
+
+        heroBrandFilter.innerHTML += `<option value="${brand}">${info.ar}</option>`;
+
+        brandCheckboxes.innerHTML += `
+            <label>
+                <input type="checkbox" class="brand-checkbox" value="${brand}" onchange="onCheckboxFilterChange()">
+                ${info.ar} (${count})
+            </label>
+        `;
+    });
+}
+
+function getWhatsAppUrl(car) {
+    const message = `السلام عليكم، أستفسر عن سيارة ${car.brandAr} ${car.model} موديل ${car.year} بسعر ${car.price.toLocaleString("en-US")} جنيه المعروضة في معرض الأستاذ مصطفى للسيارات.`;
+    return `https://wa.me/${SHOWROOM_WHATSAPP}?text=${encodeURIComponent(message)}`;
+}
+
+// تطبيق الفلاتر والترتيب ورسم السيارات
+function getFilteredCars() {
+    let list = carsData.filter(car => {
+        const q = state.query.trim().toLowerCase();
+        if (q) {
+            const haystack = `${car.brand} ${car.brandAr} ${car.model} ${car.year} ${car.fuel} ${car.condition}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+        }
+
+        if (state.brands.length > 0 && !state.brands.includes(car.brand)) {
+            return false;
+        }
+
+        if (state.year && car.year !== Number(state.year)) {
+            return false;
+        }
+
+        if (car.price < state.minPrice || car.price > state.maxPrice) {
+            return false;
+        }
+
+        if (state.conditions.length > 0 && !state.conditions.includes(car.condition)) {
+            return false;
+        }
+
+        if (state.fuels.length > 0 && !state.fuels.includes(car.fuel)) {
+            return false;
+        }
+
+        return true;
+    });
+
+    if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+    if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+    if (state.sort === "year-desc") list.sort((a, b) => b.year - a.year);
+    if (state.sort === "year-asc") list.sort((a, b) => a.year - b.year);
+
+    return list;
+}
+
+function handleImageError(imgEl, label) {
+    const fallback = document.createElement("div");
+    fallback.className = "car-img-fallback";
+    fallback.innerHTML = `🚗<small>${label}</small>`;
+    imgEl.replaceWith(fallback);
+}
+
+function renderCars() {
+    const grid = document.getElementById("carsGrid");
+    const noResults = document.getElementById("noResults");
+    const countEl = document.getElementById("resultsCount");
+
+    const list = getFilteredCars();
+    countEl.textContent = `${list.length} ${list.length === 1 ? "سيارة" : "سيارات"}`;
+
+    grid.className = state.view === "list" ? "cars-grid list-view" : "cars-grid";
+
+    if (list.length === 0) {
+        grid.innerHTML = "";
+        noResults.style.display = "block";
+        return;
+    }
+
+    noResults.style.display = "none";
+    grid.innerHTML = list.map(car => {
+        const isFav = favorites.includes(car.id);
+        const fitClass = car.fit === "contain" ? "contain-fit" : "";
+        return `
+            <article class="car-card">
+                <div class="car-img">
+                    <img src="${car.image}" alt="${car.brandAr} ${car.model}" class="${fitClass}" loading="lazy" onerror="handleImageError(this, '${car.brand} ${car.model}')">
+                    <span class="car-badge ${car.condition === "مستعمل" ? "used" : ""}">${car.condition}</span>
+                    <button class="fav-icon-btn" onclick="toggleFavorite(${car.id})" aria-label="إضافة أو إزالة من المفضلة">
+                        ${isFav ? "❤️" : "🤍"}
+                    </button>
+                </div>
+                <div class="car-info">
+                    <h3 class="car-title">${car.brandAr} ${car.model} ${car.year}</h3>
+                    <div class="car-price">${car.price.toLocaleString("en-US")} جنيه</div>
+                    <div class="car-meta">
+                        <span>📅 ${car.year}</span>
+                        <span>⛽ ${car.fuel}</span>
+                        <span>🛣️ ${car.mileage}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="car-details-btn" onclick="openModal(${car.id})">عرض التفاصيل</button>
+                        <a class="whatsapp-icon-btn" href="${getWhatsAppUrl(car)}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">💬</a>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+// دوال الفلترة الموحدة
+function performHeroSearch() {
+    state.query = document.getElementById("heroSearchInput").value;
+    const brandVal = document.getElementById("heroBrandFilter").value;
+    state.brands = brandVal ? [brandVal] : [];
+    state.year = document.getElementById("heroYearFilter").value;
+
+    const priceRangeVal = document.getElementById("heroPriceFilter").value;
+    if (priceRangeVal) {
+        const [min, max] = priceRangeVal.split("-").map(Number);
+        state.minPrice = min;
+        state.maxPrice = max;
+        const sliderVal = Math.min(max, MAX_CAR_PRICE);
+        document.getElementById("priceRange").value = sliderVal;
+        document.getElementById("priceValue").textContent = sliderVal.toLocaleString("en-US");
+    } else {
+        state.minPrice = 0;
+        state.maxPrice = MAX_CAR_PRICE;
+        document.getElementById("priceRange").value = MAX_CAR_PRICE;
+        document.getElementById("priceValue").textContent = MAX_CAR_PRICE.toLocaleString("en-US");
+    }
+
+    syncSidebarCheckboxes();
+    renderCars();
+    document.getElementById("cars").scrollIntoView({ behavior: "smooth" });
+}
+
+function applyHeaderSearch() {
+    const val = document.getElementById("headerSearchInput").value;
+    state.query = val;
+    document.getElementById("heroSearchInput").value = val;
+    renderCars();
+    document.getElementById("cars").scrollIntoView({ behavior: "smooth" });
+}
+
+function filterByBrand(brand) {
+    state.brands = [brand];
+    document.getElementById("heroBrandFilter").value = brand;
+    syncSidebarCheckboxes();
+    renderCars();
+    document.getElementById("cars").scrollIntoView({ behavior: "smooth" });
+}
+
+function onCheckboxFilterChange() {
+    state.brands = Array.from(document.querySelectorAll(".brand-checkbox:checked")).map(el => el.value);
+    state.conditions = Array.from(document.querySelectorAll(".condition-checkbox:checked")).map(el => el.value);
+    state.fuels = Array.from(document.querySelectorAll(".fuel-checkbox:checked")).map(el => el.value);
+    document.getElementById("heroBrandFilter").value = state.brands.length === 1 ? state.brands[0] : "";
+    renderCars();
+}
+
+function onPriceRangeInput(val) {
+    state.minPrice = 0;
+    state.maxPrice = Number(val);
+    document.getElementById("priceValue").textContent = Number(val).toLocaleString("en-US");
+    document.getElementById("heroPriceFilter").value = "";
+    renderCars();
+}
+
+function onYearFilterChange(val) {
+    state.year = val;
+    document.getElementById("heroYearFilter").value = val;
+    renderCars();
+}
+
+function onSortChange(val) {
+    state.sort = val;
+    renderCars();
+}
+
+function syncSidebarCheckboxes() {
+    document.querySelectorAll(".brand-checkbox").forEach(cb => {
+        cb.checked = state.brands.includes(cb.value);
+    });
+    document.getElementById("yearFilter").value = state.year;
+}
+
+function clearFilters() {
+    state.query = "";
+    state.brands = [];
+    state.year = "";
+    state.minPrice = 0;
+    state.maxPrice = MAX_CAR_PRICE;
+    state.conditions = [];
+    state.fuels = [];
+    state.sort = "default";
+
+    document.getElementById("heroSearchInput").value = "";
+    document.getElementById("headerSearchInput").value = "";
+    document.getElementById("heroBrandFilter").value = "";
+    document.getElementById("heroYearFilter").value = "";
+    document.getElementById("heroPriceFilter").value = "";
+    document.getElementById("yearFilter").value = "";
+    document.getElementById("sortSelect").value = "default";
+    document.getElementById("priceRange").value = MAX_CAR_PRICE;
+    document.getElementById("priceValue").textContent = MAX_CAR_PRICE.toLocaleString("en-US");
+
+    document.querySelectorAll("aside input[type='checkbox']").forEach(cb => cb.checked = false);
+    renderCars();
+}
+
+function setView(view) {
+    state.view = view;
+    document.getElementById("gridViewBtn").classList.toggle("active", view === "grid");
+    document.getElementById("listViewBtn").classList.toggle("active", view === "list");
+    renderCars();
+}
+
+// المفضلة
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem("moustafa_cars_favs", JSON.stringify(favorites));
+    updateFavoritesUI();
+    renderCars();
+}
+
+function updateFavoritesUI() {
+    document.getElementById("favoritesCount").textContent = favorites.length;
+    const listEl = document.getElementById("favoritesList");
+
+    if (favorites.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center;color:#6B7280;margin-top:24px;">لا توجد سيارات في المفضلة حالياً.</p>`;
+        return;
+    }
+
+    listEl.innerHTML = favorites.map(id => {
+        const car = carsData.find(c => c.id === id);
+        if (!car) return "";
+        return `
+            <div class="fav-item">
+                <div>
+                    <strong>${car.brandAr} ${car.model} (${car.year})</strong>
+                    <div style="font-size:0.86rem;color:#DC2626;font-weight:800;">${car.price.toLocaleString("en-US")} جنيه</div>
+                </div>
+                <button class="fav-remove-btn" onclick="toggleFavorite(${car.id})">حذف</button>
+            </div>
+        `;
+    }).join("");
+}
+
+function toggleFavoritesDrawer() {
+    document.getElementById("favoritesDrawer").classList.toggle("open");
+    document.getElementById("drawerBackdrop").classList.toggle("open");
+}
+
+// نافذة التفاصيل
+function openModal(id) {
+    const car = carsData.find(c => c.id === id);
+    if (!car) return;
+
+    const fitClass = car.fit === "contain" ? "contain-fit" : "";
+    const modalBody = document.getElementById("modalBody");
+    modalBody.innerHTML = `
+        <div class="modal-car-img">
+            <img src="${car.image}" alt="${car.brandAr} ${car.model}" class="${fitClass}" onerror="handleImageError(this, '${car.brand} ${car.model}')">
+        </div>
+        <div class="modal-car-header">
+            <h2>${car.brandAr} ${car.model} ${car.year}</h2>
+            <p class="modal-price">${car.price.toLocaleString("en-US")} جنيه</p>
+        </div>
+        <p class="modal-desc">${car.desc}</p>
+        <div class="modal-specs">
+            <div class="spec-box"><strong>الماركة:</strong> ${car.brandAr}</div>
+            <div class="spec-box"><strong>سنة الصنع:</strong> ${car.year}</div>
+            <div class="spec-box"><strong>الحالة:</strong> ${car.condition}</div>
+            <div class="spec-box"><strong>نوع الوقود:</strong> ${car.fuel}</div>
+            <div class="spec-box"><strong>العداد:</strong> ${car.mileage}</div>
+            <div class="spec-box"><strong>المعرض:</strong> الأستاذ مصطفى - 6 أكتوبر</div>
+        </div>
+        <div class="modal-contact-actions">
+            <a class="btn-whatsapp" href="${getWhatsAppUrl(car)}" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
+            <a class="btn-call" href="tel:${SHOWROOM_PHONE}">📞 اتصال: ${SHOWROOM_PHONE}</a>
+        </div>
+        <button class="modal-fav-btn" onclick="toggleFavorite(${car.id}); closeModal();">
+            ${favorites.includes(car.id) ? "إزالة من المفضلة" : "❤️ إضافة إلى المفضلة"}
+        </button>
+    `;
+    document.getElementById("carModal").classList.add("open");
+}
+
+function closeModal() {
+    document.getElementById("carModal").classList.remove("open");
+}
+
+function handleModalBackdrop(e) {
+    if (e.target.id === "carModal") closeModal();
+}
+
+// تفاعلات الهيدر
+function initHeaderInteractions() {
+    document.getElementById("searchToggle").addEventListener("click", () => {
+        document.getElementById("headerSearchBar").classList.toggle("open");
+        document.getElementById("headerSearchInput").focus();
+    });
+
+    document.getElementById("favoritesToggle").addEventListener("click", toggleFavoritesDrawer);
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("navMenu").classList.toggle("open");
+    });
+
+    document.getElementById("heroSearchInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") performHeroSearch();
+    });
+
+    document.getElementById("headerSearchInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") applyHeaderSearch();
+    });
+}
