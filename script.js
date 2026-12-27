@@ -13,7 +13,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "180,000 كم",
-        image: "images/bmw-e40.jpeg",
+        image: "bmw-e40.jpeg",
         fit: "cover",
         desc: "سيارة كلاسيك نادرة بحالة مميزة لمحبي التميز والأصالة الألمانية."
     },
@@ -27,7 +27,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "24,000 كم",
-        image: "images/bmw-m3.jpeg",
+        image: "bmw-m3.jpeg",
         fit: "contain",
         desc: "أداء رياضي خارق مع تجهيزات M الكاملة وثبات استثنائي على الطريق."
     },
@@ -41,7 +41,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "18,000 كم",
-        image: "images/bmw-m4.jpeg",
+        image: "bmw-m4.jpeg",
         fit: "cover",
         desc: "كوبيه رياضية هجومية بتصميم جذاب ومحرك قوي جداً."
     },
@@ -55,7 +55,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "22,000 كم",
-        image: "images/bmw-m5.jpeg",
+        image: "bmw-m5.jpeg",
         fit: "cover",
         desc: "فخامة تنفيذية مع قوة خارقة تجمع بين الراحة والأداء الرياضي."
     },
@@ -69,7 +69,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "29,000 كم",
-        image: "images/bmw-x6.jpeg",
+        image: "bmw-x6.jpeg",
         fit: "contain",
         desc: "SUV كوبيه فاخرة بحضور قوي ومساحة داخلية مريحة."
     },
@@ -83,7 +83,7 @@ const carsData = [
         condition: "جديد",
         fuel: "بنزين",
         mileage: "0 كم",
-        image: "images/kia-k3.jpeg",
+        image: "kia-k3.jpeg",
         fit: "contain",
         desc: "سيدان عائلية أنيقة اقتصادية ومجهزة بأحدث أنظمة الأمان."
     },
@@ -97,7 +97,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "38,000 كم",
-        image: "images/hyundai-accent.jpeg",
+        image: "hyundai-accent.jpeg",
         fit: "contain",
         desc: "اقتصادية جداً في استهلاك البنزين ومناسبة للاستخدام اليومي داخل المدينة."
     },
@@ -111,7 +111,7 @@ const carsData = [
         condition: "جديد",
         fuel: "بنزين",
         mileage: "0 كم",
-        image: "images/hyundai-elantra.jpeg",
+        image: "hyundai-elantra.jpeg",
         fit: "contain",
         desc: "تصميم عصري جذاب وراحة ممتازة في السفر والمدينة."
     },
@@ -125,7 +125,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "31,000 كم",
-        image: "images/hyundai-tucson.jpeg",
+        image: "hyundai-tucson.jpeg",
         fit: "contain",
         desc: "SUV عائلية واسعة من الأكثر طلباً في السوق المصري."
     },
@@ -139,7 +139,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "41,000 كم",
-        image: "images/volkswagen-golf.jpeg",
+        image: "volkswagen-golf.jpeg",
         fit: "contain",
         desc: "SUV ألمانية عملية وثابتة على الطرق السريعة بجودة تصنيع عالية."
     },
@@ -153,7 +153,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "34,000 كم",
-        image: "images/skoda-kodiaq.jpeg",
+        image: "skoda-kodiaq.jpeg",
         fit: "contain",
         desc: "SUV عائلية فسيحة 7 راكب بصندوق أمتعة عملي وتجهيزات مريحة."
     },
@@ -167,7 +167,7 @@ const carsData = [
         condition: "جديد",
         fuel: "بنزين",
         mileage: "0 كم",
-        image: "images/cupra-formentor.jpeg",
+        image: "cupra-formentor.jpeg",
         fit: "contain",
         desc: "تصميم شبابي هجومي وأداء رياضي ممتع مع تقنيات حديثة."
     },
@@ -181,7 +181,7 @@ const carsData = [
         condition: "جديد",
         fuel: "بنزين",
         mileage: "0 كم",
-        image: "images/mercedes-c-class.jpeg",
+        image: "mercedes-c-class.jpeg",
         fit: "contain",
         desc: "فخامة مرسيدس المعروفة وتقنيات قيادة ومقصورة داخلية متطورة."
     },
@@ -195,7 +195,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "هجين",
         mileage: "27,000 كم",
-        image: "images/toyota-camry.jpeg",
+        image: "toyota-camry.jpeg",
         fit: "contain",
         desc: "اعتمادية تويوتا المعروفة مع راحة ممتازة وكفاءة عالية في الوقود."
     },
@@ -209,7 +209,7 @@ const carsData = [
         condition: "مستعمل",
         fuel: "بنزين",
         mileage: "19,000 كم",
-        image: "images/audi-q5.jpg",
+        image: "audi-q5.jpg",
         fit: "contain",
         desc: "جودة ألمانية فاخرة وراحة فائقة في القيادة اليومية والسفر."
     }
