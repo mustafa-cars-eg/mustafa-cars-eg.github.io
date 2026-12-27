@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الأستاذ مصطفى للسيارات - بيع وشراء السيارات الجديدة والمستعملة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#home" class="logo">
+                    <span class="logo-icon">🚗</span>
+                    <h1>معرض الأستاذ مصطفى للسيارات</h1>
+                </a>
+
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#home" class="nav-link active">الرئيسية</a>
+                    <a href="#brands" class="nav-link">الماركات</a>
+                    <a href="#cars" class="nav-link">السيارات</a>
+                    <a href="#contact" class="nav-link">اتصل بنا</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="icon-btn" id="searchToggle" aria-label="فتح البحث السريع">
+                        <span>🔍</span>
+                    </button>
+                    <button class="icon-btn favorites-btn" id="favoritesToggle" aria-label="عرض المفضلة">
+                        <span>❤️</span>
+                        <span class="favorites-count" id="favoritesCount">0</span>
+                    </button>
+                    <a href="tel:01060491800" class="btn-outline header-call-btn">📞 تواصل معنا</a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث العلوي المخفي -->
+            <div class="header-search-bar" id="headerSearchBar">
+                <input type="text" id="headerSearchInput" placeholder="ابحث عن ماركة أو موديل..." aria-label="البحث عن سيارة">
+                <button class="btn-primary" onclick="applyHeaderSearch()">بحث</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">معرض معتمد في 6 أكتوبر</span>
+                <h2 class="hero-title">أهلاً بك في معرض الأستاذ مصطفى للسيارات</h2>
+                <p class="hero-subtitle">ابحث عن سيارة أحلامك من بين أفضل السيارات الجديدة والمستعملة بأفضل الأسعار</p>
+
+                <!-- شريط البحث الرئيسي -->
+                <div class="hero-search">
+                    <div class="search-box">
+                        <input type="text" placeholder="ابحث عن سيارة (مثال: BMW, Kia, Hyundai, K3)..." id="heroSearchInput" aria-label="ابحث عن سيارة">
+                        <button class="search-submit" onclick="performHeroSearch()">🔍 ابحث</button>
+                    </div>
+                    <div class="search-filters">
+                        <select id="heroBrandFilter" onchange="performHeroSearch()" aria-label="تصفية حسب الماركة">
+                            <option value="">كل الماركات</option>
+                        </select>
+                        <select id="heroYearFilter" onchange="performHeroSearch()" aria-label="تصفية حسب السنة">
+                            <option value="">كل السنوات</option>
+                        </select>
+                        <select id="heroPriceFilter" onchange="performHeroSearch()" aria-label="تصفية حسب السعر">
+                            <option value="">كل الأسعار</option>
+                            <option value="0-1000000">أقل من مليون</option>
+                            <option value="1000000-2000000">1 - 2 مليون</option>
+                            <option value="2000000-3500000">2 - 3.5 مليون</option>
+                            <option value="3500000-999999999">أكثر من 3.5 مليون</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- الإحصائيات الديناميكية -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="statCars">0</span>
+                        <span class="stat-label">سيارة متاحة</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="statBrands">0</span>
+                        <span class="stat-label">ماركات عالمية</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="statNewUsed">جديد ومستعمل</span>
+                        <span class="stat-label" id="statBreakdown">تشكيلة متنوعة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الماركات -->
+    <section class="brands-section" id="brands">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title decorated">تصفح حسب الماركة</h2>
+                <button class="text-link-btn" onclick="clearFilters(); document.getElementById('cars').scrollIntoView({behavior:'smooth'});">عرض الكل</button>
+            </div>
+            <div class="brands-grid" id="brandsGrid">
+                <!-- يتم التوليد تلقائياً من script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم السيارات -->
+    <section class="cars-section" id="cars">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title decorated">السيارات المتاحة</h2>
+                    <p class="section-subtitle">اكتشف مجموعتنا المتوفرة وتواصل معنا مباشرة عبر واتساب أو الهاتف</p>
+                </div>
+                <div class="header-controls">
+                    <select id="sortSelect" class="sort-select" onchange="onSortChange(this.value)" aria-label="ترتيب السيارات">
+                        <option value="default">الترتيب الافتراضي</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                        <option value="year-desc">الأحدث أولاً</option>
+                        <option value="year-asc">الأقدم أولاً</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" aria-label="عرض شبكة">⊞ شبكة</button>
+                        <button class="view-btn" id="listViewBtn" onclick="setView('list')" aria-label="عرض قائمة">☰ قائمة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cars-layout">
+                <!-- الفلاتر الجانبية -->
+                <aside class="filters-sidebar">
+                    <div class="filters-header">
+                        <h3>تصفية النتائج</h3>
+                        <button class="clear-filters" onclick="clearFilters()">مسح الكل</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>الماركة</h4>
+                        <div class="checkbox-group" id="brandCheckboxes">
+                            <!-- يتم التوليد تلقائياً من script.js -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>الحد الأقصى للسعر (جنيه)</h4>
+                        <div class="price-range">
+                            <input type="range" id="priceRange" min="0" max="5000000" step="50000" value="5000000" oninput="onPriceRangeInput(this.value)" aria-label="الحد الأقصى للسعر">
+                            <div class="price-display">
+                                <span>حتى: </span>
+                                <span id="priceValue">5,000,000</span> جنيه
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>سنة الصنع</h4>
+                        <select id="yearFilter" onchange="onYearFilterChange(this.value)" aria-label="اختر السنة">
+                            <option value="">كل السنوات</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>حالة السيارة</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" class="condition-checkbox" value="جديد" onchange="onCheckboxFilterChange()"> جديد</label>
+                            <label><input type="checkbox" class="condition-checkbox" value="مستعمل" onchange="onCheckboxFilterChange()"> مستعمل</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>نوع الوقود</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" class="fuel-checkbox" value="بنزين" onchange="onCheckboxFilterChange()"> بنزين</label>
+                            <label><input type="checkbox" class="fuel-checkbox" value="ديزل" onchange="onCheckboxFilterChange()"> ديزل</label>
+                            <label><input type="checkbox" class="fuel-checkbox" value="هجين" onchange="onCheckboxFilterChange()"> هجين</label>
+                            <label><input type="checkbox" class="fuel-checkbox" value="كهرباء" onchange="onCheckboxFilterChange()"> كهرباء</label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- عرض السيارات -->
+                <main class="cars-display">
+                    <div class="results-info">
+                        <span id="resultsCount">0 سيارة</span>
+                    </div>
+                    <div class="cars-grid" id="carsGrid">
+                        <!-- يتم ملء السيارات هنا بواسطة JavaScript -->
+                    </div>
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <p>😔 لا توجد نتائج مطابقة للبحث</p>
+                        <button onclick="clearFilters()">مسح الفلاتر</button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تفاصيل السيارة -->
+    <div class="modal" id="carModal" onclick="handleModalBackdrop(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="إغلاق النافذة">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- خلفية الـ Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleFavoritesDrawer()"></div>
+
+    <!-- نافذة المفضلة -->
+    <div class="favorites-drawer" id="favoritesDrawer">
+        <div class="drawer-header">
+            <h3>❤️ المفضلة</h3>
+            <button class="close-drawer" onclick="toggleFavoritesDrawer()" aria-label="إغلاق المفضلة">×</button>
+        </div>
+        <div class="drawer-body" id="favoritesList"></div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🚗 معرض الأستاذ مصطفى للسيارات</h3>
+                    <p>إدارة: الأستاذ مصطفى أحمد عامر — منصتك الموثوقة لبيع وشراء السيارات الجديدة والمستعملة بأفضل الأسعار في 6 أكتوبر.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#brands">الماركات</a>
+                    <a href="#cars">السيارات</a>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <a href="tel:01060491800">📞 01060491800</a>
+                    <a href="https://wa.me/201060491800" target="_blank" rel="noopener">💬 واتساب: 01060491800</a>
+                    <p>📍 معرض الأستاذ مصطفى، 6 أكتوبر، الجيزة، مصر</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="currentYear"></span> معرض الأستاذ مصطفى للسيارات. جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
