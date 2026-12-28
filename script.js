@@ -1292,3 +1292,30 @@ function initHeaderInteractions() {
         if (e.key === "Enter") applyHeaderSearch();
     });
 }
+
+
+// ===== مؤشر النزول للأسفل على الموبايل =====
+(function initScrollDownHint() {
+    const hint = document.getElementById('scrollDownHint');
+    if (!hint) return;
+
+    hint.addEventListener('click', () => {
+        const carsSection = document.getElementById('cars') || document.getElementById('brands');
+        if (carsSection) {
+            carsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+        }
+    });
+
+    const toggleHint = () => {
+        if (window.scrollY > 120) {
+            hint.classList.add('hidden');
+        } else {
+            hint.classList.remove('hidden');
+        }
+    };
+
+    window.addEventListener('scroll', toggleHint, { passive: true });
+    toggleHint();
+})();

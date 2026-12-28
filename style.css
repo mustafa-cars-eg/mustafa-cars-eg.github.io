@@ -1478,3 +1478,58 @@ main, aside, .cars-display, .cars-layout, .car-card, .car-info, .hero-content {
     min-width: 0;
     max-width: 100%;
 }
+
+
+/* مؤشر النزول للأسفل على الموبايل */
+.scroll-down-hint {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(136, 19, 55, 0.95), rgba(185, 28, 28, 0.92));
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(136, 19, 55, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    animation: scrollHintBounce 1.8s ease-in-out infinite;
+}
+
+.scroll-down-hint svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.scroll-down-hint.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    animation: none;
+}
+
+@keyframes scrollHintBounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-6px);
+    }
+}
+
+@media (max-width: 900px) {
+    .scroll-down-hint {
+        display: inline-flex;
+    }
+}
